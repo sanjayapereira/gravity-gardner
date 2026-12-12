@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://qh8qblwfi5kr"]
 
-[ext_resource type="Texture2D" path="res://assets/art/animation_images/farmer_fill_water_left.png" id="1_fyaho"]
+[ext_resource type="Texture2D" uid="uid://b1wdk0rr0eiv7" path="res://assets/art/animation_images/farmer_fill_water_left.png" id="1_fyaho"]
 [ext_resource type="Texture2D" uid="uid://dnv10n57iddtr" path="res://assets/art/animation_images/farmer_carry_plants_down.png" id="1_glo3g"]
-[ext_resource type="Texture2D" path="res://assets/art/animation_images/farmer_sell_right.png" id="1_l73cg"]
-[ext_resource type="Texture2D" path="res://assets/art/animation_images/farmer_idle_down.png" id="2_dhmju"]
+[ext_resource type="Texture2D" uid="uid://cyutb4jtkjx0c" path="res://assets/art/animation_images/farmer_sell_right.png" id="1_l73cg"]
+[ext_resource type="Texture2D" uid="uid://be5ph2fcqwg5k" path="res://assets/art/animation_images/farmer_idle_down.png" id="2_dhmju"]
 [ext_resource type="Texture2D" uid="uid://bi8g3c8t7fv7w" path="res://assets/art/animation_images/farmer_carry_plants_left.png" id="2_fyaho"]
 [ext_resource type="Texture2D" uid="uid://b01gsrxnkqu0b" path="res://assets/art/animation_images/farmer_carry_plants_right.png" id="3_l73cg"]
 [ext_resource type="Texture2D" uid="uid://bjdparhiaf3nr" path="res://assets/art/animation_images/farmer_carry_plants_up.png" id="4_dhmju"]
@@ -1313,9 +1313,7 @@ size = Vector2(15.280277, 9.335642)
 position = Vector2(172.00003, 162.00002)
 scale = Vector2(4.515625, 4.515625)
 sprite_frames = SubResource("SpriteFrames_lahfe")
-animation = &"tosell_rgt"
 autoplay = "default"
-frame_progress = 0.8832685
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1509842823]
 position = Vector2(0.9965439, 21.941177)

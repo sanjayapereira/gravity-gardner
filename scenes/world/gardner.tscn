@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://c5sqj1ae3xnka"]
 
 [ext_resource type="Script" uid="uid://dpgcdpj1uqqo1" path="res://scripts/world/gardener.gd" id="1_f5f74"]
+[ext_resource type="PackedScene" uid="uid://qh8qblwfi5kr" path="res://scenes/farming/scene/main_charactor.tscn" id="2_farmer"]
 
 [node name="Gardner" type="Node2D" unique_id=1627085259]
 script = ExtResource("1_f5f74")
+
+[node name="Sprite" parent="." unique_id=860574412 instance=ExtResource("2_farmer")]
+position = Vector2(23, -5)
+scale = Vector2(1.71875, 1.71875)
+animation = &"default"
+frame_progress = 0.0
