@@ -17,7 +17,9 @@ func _process(delta: float) -> void:
 	var drifted_input := input.rotated(control_offset)
 
 	# THE SHIFTING AXIS: planet geometry + storm drift
-	angle += drifted_input.dot(_tangent()) * walk_speed * delta
+	var walk := drifted_input.dot(_tangent())   # >0 forward, <0 backward along the ground
+	angle += walk * walk_speed * delta
+	_update_animation(walk)
 	if carried_by_spin:
 		angle += planet.spin_speed * delta
 
@@ -25,14 +27,24 @@ func _process(delta: float) -> void:
 	rotation = angle + PI / 2
 	queue_redraw()
 
+func _update_animation(walk: float) -> void:
+	var sprite := get_node_or_null("Sprite") as AnimatedSprite2D
+	if sprite == null:
+		return
+	var anim := &"default"
+	if walk > 0.1:
+		anim = &"walk_rgt"     # moving forward
+	elif walk < -0.1:
+		anim = &"walk_lft"     # moving backward
+	if sprite.animation != anim:
+		sprite.play(anim)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		interact_pressed.emit(self)
 
 func _draw() -> void:
-	# body (drawn in the gardener's own rotated space)
-	draw_circle(Vector2(0, -12), 12, Color("f2d3a0"))
-	draw_rect(Rect2(-8, -30, 16, 8), Color("c0392b"))
+	# body is now the animated "Sprite" child (main_charactor.tscn)
 
 	# arrows (drawn in world orientation, so cancel the node's rotation)
 	draw_set_transform(Vector2.ZERO, -rotation)
