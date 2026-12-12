@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://huat3fiyym2y" path="res://scripts/world/storm_manager.gd" id="3_k2fmo"]
 [ext_resource type="Script" uid="uid://dlg21n4urxa70" path="res://scripts/world/game_manager.gd" id="4_l3cfh"]
 
+[ext_resource type="Script" path="res://scripts/ui/compass.gd" id="5_compass"]
+
 [node name="Main" type="Node2D" unique_id=922493011]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756 node_paths=PackedStringArray("gardener")]
@@ -34,3 +36,13 @@ gardener = NodePath("../Gardner")
 
 [node name="GameManager" type="Node" parent="." unique_id=1232853311]
 script = ExtResource("4_l3cfh")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Compass" type="Control" parent="HUD" node_paths=PackedStringArray("planet")]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 106.0
+offset_bottom = 106.0
+script = ExtResource("5_compass")
+planet = NodePath("../../Planet")
