@@ -1,16 +1,36 @@
 [gd_scene format=3 uid="uid://d0c435hdocfrj"]
 
+[ext_resource type="Script" uid="uid://chujso4ck5my6" path="res://scenes/main/camera.gd" id="1_6q06x"]
 [ext_resource type="PackedScene" uid="uid://bsvdbdjoxpf2p" path="res://scenes/world/planet.tscn" id="1_iuonh"]
 [ext_resource type="PackedScene" uid="uid://c5sqj1ae3xnka" path="res://scenes/world/gardner.tscn" id="2_k2fmo"]
+[ext_resource type="Script" uid="uid://huat3fiyym2y" path="res://scripts/world/storm_manager.gd" id="3_k2fmo"]
+[ext_resource type="Script" uid="uid://dlg21n4urxa70" path="res://scripts/world/game_manager.gd" id="4_l3cfh"]
 
 [node name="Main" type="Node2D" unique_id=922493011]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756 node_paths=PackedStringArray("gardener")]
+script = ExtResource("1_6q06x")
+follow_gardener = true
+gardener = NodePath("../Gardner")
 
 [node name="Planet" parent="." unique_id=360682798 instance=ExtResource("1_iuonh")]
 position = Vector2(-91, -1)
+radius = 500.0
+base_spin = 0.05
 
-[node name="Gardner" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet") instance=ExtResource("2_k2fmo")]
+[node name="Plants2" type="Node2D" parent="Planet" unique_id=89945888]
+
+[node name="Gardner" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet", "moon") instance=ExtResource("2_k2fmo")]
 position = Vector2(109, 69)
 scale = Vector2(0.4140932, 2.0414078)
 planet = NodePath("../Planet")
+moon = NodePath("")
+walk_speed = 0.5
+
+[node name="StormManager" type="Node" parent="." unique_id=891551971 node_paths=PackedStringArray("planet", "gardener")]
+script = ExtResource("3_k2fmo")
+planet = NodePath("../Planet")
+gardener = NodePath("../Gardner")
+
+[node name="GameManager" type="Node" parent="." unique_id=1232853311]
+script = ExtResource("4_l3cfh")
