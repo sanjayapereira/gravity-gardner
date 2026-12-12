@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Gravity Gardner"
+run/main_scene="uid://d0c435hdocfrj"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
