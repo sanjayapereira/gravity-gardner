@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5sqj1ae3xnka"]
+
+[ext_resource type="Script" uid="uid://dpgcdpj1uqqo1" path="res://scripts/world/gardener.gd" id="1_f5f74"]
+
+[node name="Gardner" type="Node2D" unique_id=1627085259]
+script = ExtResource("1_f5f74")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bsvdbdjoxpf2p"]
+
+[ext_resource type="Script" uid="uid://dee0ttdx1vua7" path="res://scripts/world/planet.gd" id="1_447oe"]
+
+[node name="Planet" type="Node2D" unique_id=360682798]
+scale = Vector2(0.99006915, 0.9477278)
+script = ExtResource("1_447oe")
