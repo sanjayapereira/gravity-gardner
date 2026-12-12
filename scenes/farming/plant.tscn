@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/plant.gd" id="1_plant_script"]
+[ext_resource type="Texture2D" path="res://assets/art/plants/radish_0_seed.png" id="2_seed_tex"]
+
+[node name="Plant" type="Node2D"]
+script = ExtResource("1_plant_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("2_seed_tex")
+
+[node name="RipeSparkles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -28)
+emitting = false
+amount = 8
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 8.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.976, 0.78, 0.31, 0.9)

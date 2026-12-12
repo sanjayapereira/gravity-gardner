@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://c5sqj1ae3xnka"]
 
 [ext_resource type="Script" uid="uid://dpgcdpj1uqqo1" path="res://scripts/world/gardener.gd" id="1_f5f74"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/gardener.png" id="2_gardener_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/compass_arrow.png" id="3_arrow_tex"]
+[ext_resource type="Script" path="res://scripts/ui/compass_arrow.gd" id="4_arrow_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/walking.mp3" id="5_walking_sfx"]
+[ext_resource type="Script" path="res://scripts/audio/footsteps_sfx.gd" id="6_footsteps_script"]
 
 [node name="Gardner" type="Node2D" unique_id=1627085259]
 script = ExtResource("1_f5f74")
+
+[node name="GardenerSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -20)
+texture = ExtResource("2_gardener_tex")
+
+[node name="CompassArrow" type="Sprite2D" parent="."]
+position = Vector2(0, -48)
+texture = ExtResource("3_arrow_tex")
+script = ExtResource("4_arrow_script")
+
+[node name="WalkingSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_walking_sfx")
+script = ExtResource("6_footsteps_script")

@@ -5,8 +5,26 @@
 [ext_resource type="PackedScene" uid="uid://c5sqj1ae3xnka" path="res://scenes/world/gardner.tscn" id="2_k2fmo"]
 [ext_resource type="Script" uid="uid://huat3fiyym2y" path="res://scripts/world/storm_manager.gd" id="3_k2fmo"]
 [ext_resource type="Script" uid="uid://dlg21n4urxa70" path="res://scripts/world/game_manager.gd" id="4_l3cfh"]
-
 [ext_resource type="Script" path="res://scripts/ui/compass.gd" id="5_compass"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_menu.tscn" id="7_upgrade_menu"]
+[ext_resource type="Script" path="res://scripts/vfx/storm_vfx.gd" id="8_storm_vfx"]
+[ext_resource type="Script" path="res://scripts/audio/audio_manager.gd" id="9_audio_manager"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ambient_garden.mp3" id="10_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/plant.mp3" id="11_sfx_plant"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/water.mp3" id="12_sfx_water"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/refill.mp3" id="13_sfx_refill"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/harvest.mp3" id="14_sfx_harvest"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/sell.mp3" id="15_sfx_sell"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/upgrade.mp3" id="16_sfx_upgrade"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/storm.mp3" id="17_sfx_storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/overgrow.mp3" id="18_sfx_overgrow"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="19_sfx_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/win.mp3" id="20_sfx_win"]
+[ext_resource type="PackedScene" path="res://scenes/farming/well.tscn" id="21_well"]
+[ext_resource type="PackedScene" path="res://scenes/farming/market_stall.tscn" id="22_market"]
+[ext_resource type="PackedScene" path="res://scenes/farming/plant.tscn" id="23_plant"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="24_pause_menu"]
 
 [node name="Main" type="Node2D" unique_id=922493011]
 
@@ -22,12 +40,66 @@ base_spin = 0.05
 
 [node name="Plants2" type="Node2D" parent="Planet" unique_id=89945888]
 
+[node name="Plant1" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(500, 0)
+rotation = 1.5708
+stage = 1
+
+[node name="Plant2" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(353.55, 353.55)
+rotation = 2.3562
+crop_id = "pumpkin"
+stage = 2
+
+[node name="Plant3" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(0, 500)
+rotation = 3.1416
+crop_id = "glow_bloom"
+stage = 2
+
+[node name="Plant4" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(-353.55, 353.55)
+rotation = 3.927
+
+[node name="Plant5" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(-500, 0)
+rotation = 4.7124
+crop_id = "pumpkin"
+stage = 1
+
+[node name="Plant6" parent="Planet/Plants2" instance=ExtResource("23_plant")]
+position = Vector2(-353.55, -353.55)
+rotation = -0.7854
+crop_id = "glow_bloom"
+
+[node name="Well" parent="Planet" instance=ExtResource("21_well")]
+position = Vector2(-171.45, -469.69)
+rotation = -0.35
+
+[node name="MarketStall" parent="Planet" instance=ExtResource("22_market")]
+position = Vector2(171.45, -469.69)
+rotation = 0.35
+
 [node name="Gardner" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet", "moon") instance=ExtResource("2_k2fmo")]
 position = Vector2(109, 69)
-scale = Vector2(0.4140932, 2.0414078)
 planet = NodePath("../Planet")
 moon = NodePath("")
 walk_speed = 0.5
+
+[node name="WaterDroplets" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.85
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 45.0
+initial_velocity_max = 95.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0.306, 0.659, 0.871, 0.9)
 
 [node name="StormManager" type="Node" parent="." unique_id=891551971 node_paths=PackedStringArray("planet", "gardener")]
 script = ExtResource("3_k2fmo")
@@ -37,12 +109,84 @@ gardener = NodePath("../Gardner")
 [node name="GameManager" type="Node" parent="." unique_id=1232853311]
 script = ExtResource("4_l3cfh")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="StormVFX" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("8_storm_vfx")
+
+[node name="StormTint" type="ColorRect" parent="StormVFX"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.29, 0.145, 0.455, 0)
+
+[node name="StormWindParticles" type="CPUParticles2D" parent="StormVFX"]
+position = Vector2(-40, 360)
+emitting = false
+amount = 40
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(20, 380)
+direction = Vector2(1, 0.15)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 650.0
+initial_velocity_max = 950.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.85, 0.78, 0.98, 0.45)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
 
 [node name="Compass" type="Control" parent="HUD" node_paths=PackedStringArray("planet")]
 offset_left = 16.0
-offset_top = 16.0
+offset_top = 72.0
 offset_right = 106.0
-offset_bottom = 106.0
+offset_bottom = 162.0
 script = ExtResource("5_compass")
 planet = NodePath("../../Planet")
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("7_upgrade_menu")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("24_pause_menu")]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("9_audio_manager")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("10_music")
+autoplay = true
+
+[node name="PlantSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("11_sfx_plant")
+
+[node name="WaterSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("12_sfx_water")
+
+[node name="RefillSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("13_sfx_refill")
+
+[node name="HarvestSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("14_sfx_harvest")
+
+[node name="SellSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("15_sfx_sell")
+
+[node name="UpgradeSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("16_sfx_upgrade")
+
+[node name="StormSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("17_sfx_storm")
+
+[node name="OvergrowSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("18_sfx_overgrow")
+
+[node name="UIClickSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("19_sfx_click")
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("20_sfx_win")
+
+[connection signal="pause_pressed" from="HUD" to="PauseMenu" method="open_pause"]

@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/upgrade_menu.gd" id="1_upgrade_script"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_boots.png" id="2_boots_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_can.png" id="3_can_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_anchor.png" id="4_anchor_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_planet.png" id="5_planet_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="6_click_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/upgrade.mp3" id="7_upgrade_sfx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.145, 0.145, 0.224, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.957, 0.886, 0.522, 0.7)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="UpgradeMenu" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_upgrade_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.1, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(460, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_font_sizes/font_size = 26
+text = "MARKET UPGRADES"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="BootsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(190, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Speed Boots"
+icon = ExtResource("2_boots_tex")
+expand_icon = true
+
+[node name="CanButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(190, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Watering Can"
+icon = ExtResource("3_can_tex")
+expand_icon = true
+
+[node name="AnchorButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(190, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gravity Anchor"
+icon = ExtResource("4_anchor_tex")
+expand_icon = true
+
+[node name="PlanetButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(190, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Planet Stabilizer"
+icon = ExtResource("5_planet_tex")
+expand_icon = true
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close"
+
+[node name="UIClickSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_click_sfx")
+
+[node name="UpgradeSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_upgrade_sfx")
