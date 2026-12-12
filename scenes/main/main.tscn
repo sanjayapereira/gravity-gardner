@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d0c435hdocfrj"]
+
+[ext_resource type="PackedScene" uid="uid://bsvdbdjoxpf2p" path="res://scenes/world/planet.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://c5sqj1ae3xnka" path="res://scenes/world/gardner.tscn" id="2_k2fmo"]
+
+[node name="Main" type="Node2D" unique_id=922493011]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756]
+
+[node name="Planet" parent="." unique_id=360682798 instance=ExtResource("1_iuonh")]
+position = Vector2(-91, -1)
+
+[node name="Gardner" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet") instance=ExtResource("2_k2fmo")]
+position = Vector2(109, 69)
+scale = Vector2(0.4140932, 2.0414078)
+planet = NodePath("../Planet")
