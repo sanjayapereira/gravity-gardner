@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fe42h076w5dv"]
+
+[ext_resource type="PackedScene" uid="uid://qh8qblwfi5kr" path="res://scenes/farming/scene/main_charactor.tscn" id="1_76uac"]
+
+[node name="Farmer" type="Node2D" unique_id=865126301]
+
+[node name="AnimatedSprite2D" parent="." unique_id=2090491180 instance=ExtResource("1_76uac")]
+position = Vector2(112, 123.00001)
+animation = &"plant_up"
+frame_progress = 0.0
