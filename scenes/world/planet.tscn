@@ -5,5 +5,3 @@
 [node name="Planet" type="Node2D" unique_id=360682798]
 scale = Vector2(0.99006915, 0.9477278)
 script = ExtResource("1_447oe")
-
-[node name="Plants" type="Node2D" parent="." unique_id=2102080522]
