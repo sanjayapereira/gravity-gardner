@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/buildings/store_room.png" id="12_store"]
 [ext_resource type="Script" path="res://scripts/ui/top_bar.gd" id="13_topbar"]
 [ext_resource type="Script" path="res://scripts/ui/key_help.gd" id="14_keyhelp"]
+[ext_resource type="Script" path="res://scripts/ui/pause_button.gd" id="15_pause"]
+[ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="16_gameover"]
 
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
 size = Vector2(340, 90)
@@ -135,3 +137,20 @@ offset_right = 236.0
 offset_bottom = 460.0
 mouse_filter = 2
 script = ExtResource("14_keyhelp")
+
+[node name="PauseButton" type="TextureButton" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -56.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("15_pause")
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+script = ExtResource("16_gameover")

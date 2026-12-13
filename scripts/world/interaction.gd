@@ -415,6 +415,11 @@ func _on_plant_wasted(p: Node2D) -> void:
 		_check_survival()
 
 func _check_survival() -> void:
-	if GameState.money <= 0.0 and pumpkin_total() <= 0:
-		_say("You can't survive! No money and no pumpkins to sell")
-		Events.game_lost.emit()
+	# still has a chance if: coins, pumpkins (hands + store), seeds, or plants still alive
+	if GameState.money > 0.0 or pumpkin_total() > 0 or pouch_seeds > 0:
+		return
+	for p in get_tree().get_nodes_in_group("plants"):
+		if p.stage != p.Stage.DEAD and p.stage != p.Stage.WILTING and p.stage != p.Stage.ROTTING:
+			return
+	_say("You can't survive! No money and no pumpkins to sell")
+	Events.game_lost.emit()
