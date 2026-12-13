@@ -8,3 +8,6 @@ signal storm_started
 signal storm_ended
 signal game_won
 signal game_lost
+signal diamond_gained          # +0.1 diamond (5 good pumpkins sold)
+signal reward_unlocked(title: String, text: String)
+signal crops_died             # plants died without water: play the crops_died notice
