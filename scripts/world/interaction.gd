@@ -176,6 +176,7 @@ func _pickup_or_drop() -> void:
 		gardener.play_action("pickup")
 
 var storming := false
+var storm_lands := {}   # land_id -> true: lands the storm dried (one fill waters them all)
 
 func _on_storm_started() -> void:
 	storming = true
@@ -183,14 +184,24 @@ func _on_storm_started() -> void:
 	for p in get_tree().get_nodes_in_group("plants"):
 		if p.has_method("dry_out") and p.dry_out():
 			dried += 1
+			storm_lands[p.land_id] = true
 	if dried > 0:
-		_say("STORM! The soil dried out - water your plants again (O) before they die!")
+		_say("STORM! %d land(s) dried out - one basket of water saves them all (O)!" % storm_lands.size())
 	else:
 		_say("STORM! Stall closed, no planting until it passes")
 
 func _on_storm_ended() -> void:
 	storming = false
 	_say("Storm passed - stall open, you can plant again")
+
+## drop storm lands whose plants all died, so the water is not kept forever
+func _forget_gone_storm_lands() -> void:
+	var alive := {}
+	for p in get_tree().get_nodes_in_group("plants"):
+		alive[p.land_id] = true
+	for id in storm_lands.keys():
+		if not alive.has(id):
+			storm_lands.erase(id)
 
 func _stall_closed() -> bool:
 	if storming:
@@ -395,7 +406,16 @@ func _water() -> void:
 		return
 	for p in targets:
 		p.water()
-	bucket_water -= 1
+	if storm_lands.has(near.land_id):
+		# storm-dried land: one fill covers every storm land, water is used on the last one
+		storm_lands.erase(near.land_id)
+		_forget_gone_storm_lands()
+		if storm_lands.is_empty():
+			bucket_water -= 1
+		else:
+			_say("Storm land saved! Same water still works on %d more land(s)" % storm_lands.size())
+	else:
+		bucket_water -= 1   # normal watering: one basket = one land
 	_sfx("water")
 	gardener.play_action("watering")
 
