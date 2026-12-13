@@ -35,6 +35,8 @@ var land := 1              # each land = plants_per_batch spots in the garden
 
 func _ready() -> void:
 	GameState.money = start_money
+	Events.storm_started.connect(func(): _say("STORM! Controls or planet spin will go crazy for a few seconds!"))
+	Events.storm_ended.connect(func(): _say("Storm passed - back to normal"))
 	await get_tree().process_frame
 	_apply_land()
 	# the water basket starts next to the well (pick up with E, fill with F)
@@ -125,6 +127,7 @@ func _pickup_or_drop() -> void:
 			basket_rotten = 0
 			held = ""
 			_sync()
+			_sfx("ui_click")
 			gardener.play_action("drop")
 			return
 		if held == "" and stored_good + stored_rot > 0:
@@ -172,6 +175,11 @@ func _pickup_or_drop() -> void:
 		_sync()
 		gardener.play_action("pickup")
 
+func _sfx(sfx_name: String) -> void:
+	var am := get_node_or_null("../AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx(sfx_name)
+
 func _say(text: String) -> void:
 	Events.show_message.emit(text)
 
@@ -193,6 +201,7 @@ func _buy() -> void:
 	_add_money(-seed_pack_price)
 	pouch_seeds += seed_pack_size
 	gardener.play_action("buy_sell")
+	_sfx("sell")
 
 # ---------- N: buy land at the stall ----------
 func _garden_zone() -> Node2D:
@@ -218,6 +227,7 @@ func _buy_land() -> void:
 	land += 1
 	_apply_land()
 	gardener.play_action("buy_sell")
+	_sfx("upgrade")
 
 # ---------- V: sell pumpkins at the stall ----------
 func _sell() -> void:
@@ -233,6 +243,7 @@ func _sell() -> void:
 	held = ""
 	_sync()
 	gardener.play_action("buy_sell")
+	_sfx("sell")
 
 # ---------- P: plant a batch in the garden ----------
 @export var plants_per_batch := 5
@@ -279,6 +290,7 @@ func _plant() -> void:
 		_say("The garden is full!")
 		return
 
+	_sfx("plant")
 	await gardener.play_action("planting")     # farmer plants, then goes back to default
 
 	var spots := _free_spots(garden)            # planet turned a bit during the animation
@@ -294,6 +306,7 @@ func _plant() -> void:
 		p.wasted.connect(_on_plant_wasted)
 		p.ripened.connect(func(pl): _tell_once(pl, "ripe", "Pumpkins are ripe! Pick now (E) for the best price"))
 		p.oversized.connect(func(pl): _tell_once(pl, "over", "Overripe! Pick them now (E) or they'll rot"))
+		p.oversized.connect(func(_pl): _sfx("overgrow"))
 		planet.get_node("Plants").add_child(p)
 		p.global_position = planet.global_position + Vector2.from_angle(a) * planet.radius
 		p.global_rotation = a + PI / 2.0
@@ -318,6 +331,7 @@ func _fill() -> void:
 		_say("It's already full")
 		return
 	bucket_water = bucket_capacity
+	_sfx("refill")
 	gardener.play_action("waterfill_left")
 
 # ---------- O: water one land ----------
@@ -351,6 +365,7 @@ func _water() -> void:
 	for p in targets:
 		p.water()
 	bucket_water -= 1
+	_sfx("water")
 	gardener.play_action("watering")
 
 func _nearest_plant() -> Node2D:
@@ -389,6 +404,7 @@ func _pick_pumpkins() -> bool:
 		Events.plant_harvested.emit("pumpkin")
 	held = "pumpkins"
 	_sync()
+	_sfx("harvest")
 	gardener.play_action("harvest")
 	return true
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gravity Gardner"
-run/main_scene="uid://d0c435hdocfrj"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -97,3 +97,4 @@ buy_land={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.118, 0.118, 0.18, 1)

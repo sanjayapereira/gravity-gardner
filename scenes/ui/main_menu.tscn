@@ -1,3 +1,455 @@
-[gd_scene format=3 uid="uid://bxassi58226lt"]
+[gd_scene format=3]
 
-[node name="MainMenu" type="Node2D" unique_id=1789249462]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_main_menu_script"]
+[ext_resource type="Texture2D" path="res://assets/art/planet/planet_base.png" id="2_planet_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/planet/shadow_overlay.png" id="3_shadow_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/gardener.png" id="4_gardener_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/compass_arrow.png" id="5_arrow_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/plants/glow_bloom_2_ripe.png" id="6_bloom_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_water.png" id="7_water_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="8_click_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ambient_garden.mp3" id="9_menu_music"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.094, 0.102, 0.212, 1, 0.165, 0.176, 0.345, 1, 0.294, 0.251, 0.459, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_normal"]
+bg_color = Color(0.533, 0.753, 0.439, 1)
+border_width_bottom = 5
+border_color = Color(0.369, 0.565, 0.29, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_hover"]
+bg_color = Color(0.604, 0.816, 0.51, 1)
+border_width_bottom = 5
+border_color = Color(0.42, 0.62, 0.33, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_pressed"]
+bg_color = Color(0.435, 0.651, 0.349, 1)
+border_width_bottom = 2
+border_color = Color(0.32, 0.49, 0.25, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blue_normal"]
+bg_color = Color(0.306, 0.659, 0.871, 1)
+border_width_bottom = 5
+border_color = Color(0.196, 0.471, 0.647, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blue_hover"]
+bg_color = Color(0.392, 0.722, 0.918, 1)
+border_width_bottom = 5
+border_color = Color(0.24, 0.53, 0.72, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blue_pressed"]
+bg_color = Color(0.231, 0.557, 0.761, 1)
+border_width_bottom = 2
+border_color = Color(0.16, 0.41, 0.57, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plum_normal"]
+bg_color = Color(0.29, 0.247, 0.369, 1)
+border_width_bottom = 5
+border_color = Color(0.184, 0.153, 0.243, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plum_hover"]
+bg_color = Color(0.365, 0.314, 0.455, 1)
+border_width_bottom = 5
+border_color = Color(0.23, 0.19, 0.3, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plum_pressed"]
+bg_color = Color(0.224, 0.188, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.125, 0.2, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_howto_panel"]
+bg_color = Color(0.145, 0.145, 0.224, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.957, 0.886, 0.522, 0.75)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu_script")
+
+[node name="SkyGradient" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+
+[node name="StarParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, 260)
+amount = 55
+lifetime = 3.5
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 280)
+gravity = Vector2(0, 0)
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(0.957, 0.886, 0.522, 0.65)
+
+[node name="LeafParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, 320)
+amount = 10
+lifetime = 4.5
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 220)
+direction = Vector2(1, 0.35)
+spread = 25.0
+gravity = Vector2(0, 12)
+initial_velocity_min = 25.0
+initial_velocity_max = 55.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+scale_amount_min = 3.0
+scale_amount_max = 5.5
+color = Color(0.533, 0.753, 0.439, 0.7)
+
+[node name="PlanetAnchor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 280.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PlanetDisplay" type="Node2D" parent="PlanetAnchor"]
+
+[node name="SunGlow" type="Polygon2D" parent="PlanetAnchor/PlanetDisplay"]
+scale = Vector2(2.35, 2.35)
+color = Color(0.976, 0.78, 0.31, 0.18)
+polygon = PackedVector2Array(0, -250, 96, -231, 177, -177, 231, -96, 250, 0, 231, 96, 177, 177, 96, 231, 0, 250)
+
+[node name="PlanetSprite" type="Sprite2D" parent="PlanetAnchor/PlanetDisplay"]
+scale = Vector2(2.15, 2.15)
+texture = ExtResource("2_planet_tex")
+
+[node name="ShadowOverlay" type="Sprite2D" parent="PlanetAnchor/PlanetDisplay"]
+scale = Vector2(2.15, 2.15)
+texture = ExtResource("3_shadow_tex")
+
+[node name="GardenerSprite" type="Sprite2D" parent="PlanetAnchor/PlanetDisplay"]
+position = Vector2(0, -568)
+texture = ExtResource("4_gardener_tex")
+
+[node name="CompassArrow" type="Sprite2D" parent="PlanetAnchor/PlanetDisplay"]
+position = Vector2(0, -608)
+texture = ExtResource("5_arrow_tex")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleGravity" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.05, 0.12, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.16, 0.95)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "GRAVITY"
+horizontal_alignment = 1
+
+[node name="TitleGardener" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.851, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.05, 0.12, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.16, 0.95)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 58
+text = "GARDENER"
+horizontal_alignment = 1
+
+[node name="TaglineRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LeftLine" type="ColorRect" parent="CenterContainer/VBoxContainer/TaglineRow"]
+custom_minimum_size = Vector2(44, 2)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.957, 0.886, 0.522, 0.55)
+
+[node name="TaglineLabel" type="Label" parent="CenterContainer/VBoxContainer/TaglineRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0.05, 0.05, 0.1, 0.8)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+text = "Tend a garden that won't stand still."
+horizontal_alignment = 1
+
+[node name="RightLine" type="ColorRect" parent="CenterContainer/VBoxContainer/TaglineRow"]
+custom_minimum_size = Vector2(44, 2)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.957, 0.886, 0.522, 0.55)
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="ButtonsBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_hover_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_pressed_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_pressed")
+text = "▶  PLAY"
+
+[node name="HowToPlayButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_hover_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_pressed_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_blue_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_blue_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_blue_pressed")
+text = "HOW TO PLAY"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsBox"]
+custom_minimum_size = Vector2(240, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_colors/font_hover_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_colors/font_pressed_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_plum_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_plum_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_plum_pressed")
+text = "QUIT"
+
+[node name="AudioToggleButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 56.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_colors/font_hover_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_colors/font_pressed_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_plum_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_plum_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_plum_pressed")
+text = "SFX/Music: ON"
+
+[node name="HowToPlayOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="HowToPlayOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.1, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="HowToPlayOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HowToPlayOverlay/CenterContainer"]
+custom_minimum_size = Vector2(560, 340)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_howto_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.886, 0.522, 1)
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Rule1" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule1"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_arrow_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Walk the Circle: Controls shift as you walk around the spinning planet—watch the red arrow above your head!"
+autowrap_mode = 3
+
+[node name="Rule2" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule2"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("6_bloom_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Sun & Shadow: Crops grow in the sunlit half (except Glow Bloom)."
+autowrap_mode = 3
+
+[node name="Rule3" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("7_water_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Water & Harvest: Refill at the Well, harvest ripe crops before they overgrow, and sell at the Market Stall."
+autowrap_mode = 3
+
+[node name="GotItButton" type="Button" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_hover_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_colors/font_pressed_color = Color(0.118, 0.118, 0.18, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_pressed")
+text = "GOT IT!"
+
+[node name="UIClickSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_click_sfx")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_menu_music")
+volume_db = -8.0
+autoplay = true
