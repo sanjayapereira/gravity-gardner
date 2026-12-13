@@ -1,6 +1,7 @@
 extends Node
 
-signal money_changed(amount: int)
+signal money_changed(amount: float)
+signal show_message(text: String)    # short on-screen notice (errors, tips)
 signal upgrade_bought(id: String)
 signal plant_harvested(crop_id: String)
 signal storm_started

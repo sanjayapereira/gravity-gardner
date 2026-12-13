@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bvi764hvlk4mq" path="res://scenes/farming/well.tscn" id="3_hujxm"]
 [ext_resource type="Script" uid="uid://dlg21n4urxa70" path="res://scripts/world/game_manager.gd" id="4_l3cfh"]
 [ext_resource type="Script" uid="uid://b25elwrtgpshx" path="res://scripts/world/interaction.gd" id="6_ow5a4"]
-[ext_resource type="PackedScene" uid="uid://c6faxqycwvuuh" path="res://scenes/farming/plant.tscn" id="7_hujxm"]
+[ext_resource type="PackedScene" path="res://scenes/farming/plant.tscn" id="7_hujxm"]
 
 [ext_resource type="Script" uid="uid://c6n3egygsubsj" path="res://scripts/ui/compass.gd" id="8_compass"]
 
@@ -17,7 +17,7 @@
 [ext_resource type="Script" path="res://scripts/ui/top_bar.gd" id="13_topbar"]
 
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
-size = Vector2(260, 90)
+size = Vector2(340, 90)
 
 [sub_resource type="RectangleShape2D" id="Zone_market"]
 size = Vector2(140, 90)
@@ -52,6 +52,7 @@ scale = Vector2(0.9578544, 1)
 [node name="GardenZone" type="Area2D" parent="Planet"]
 position = Vector2(0, -510)
 script = ExtResource("9_zone")
+arc_degrees = 36.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/GardenZone"]
 shape = SubResource("Zone_garden")
@@ -68,8 +69,8 @@ editor_color = Color(0.95, 0.7, 0.2, 0.25)
 shape = SubResource("Zone_market")
 
 [node name="WellZone" type="Area2D" parent="Planet"]
-position = Vector2(510, 0)
-rotation = 1.5708
+position = Vector2(441.7, 255.0)
+rotation = 2.0944
 script = ExtResource("9_zone")
 kind = "well"
 texture = ExtResource("11_well")
@@ -79,8 +80,8 @@ editor_color = Color(0.3, 0.6, 1, 0.25)
 shape = SubResource("Zone_well")
 
 [node name="StoreZone" type="Area2D" parent="Planet"]
-position = Vector2(-510, 0)
-rotation = -1.5708
+position = Vector2(-441.7, 255.0)
+rotation = 4.1888
 script = ExtResource("9_zone")
 kind = "store"
 texture = ExtResource("12_store")

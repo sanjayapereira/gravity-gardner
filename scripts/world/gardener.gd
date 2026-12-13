@@ -17,8 +17,9 @@ const ALIASES := {
 	"idle": "default",
 	"sell": "buy_sell",
 	"waterfill": "filling water",
-	"watering": "water",
+	"bucket": "water",          # carrying the water basket: water_rgt / water_lft
 	"basket": "tosell",
+	"pumpkins": "tosell",       # carrying pumpkins: tosell_rgt / tosell_lft
 	"harvest": "tosell",
 }
 const SIDE := { "right": "rgt", "left": "lft" }
@@ -73,7 +74,16 @@ func play_action(action: String) -> void:
 		return                  # not drawn yet, skip quietly
 	busy = true
 	sprite.play(anim)
-	await sprite.animation_finished
+	var frames := sprite.sprite_frames
+	if frames.get_animation_loop(anim):
+		# looping animations never "finish": play one round, then stop
+		var length := 0.0
+		for i in frames.get_frame_count(anim):
+			length += frames.get_frame_duration(anim, i)
+		length /= maxf(frames.get_animation_speed(anim) * absf(sprite.speed_scale), 0.01)
+		await get_tree().create_timer(length).timeout
+	else:
+		await sprite.animation_finished
 	busy = false
 
 func _update_animation(move: float) -> void:

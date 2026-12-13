@@ -8,19 +8,57 @@ const ICONS := {
 	"coins": preload("res://assets/art/ui/icon_coin.png"),
 	"seeds": preload("res://assets/art/ui/icon_seeds.png"),
 	"pumpkins": preload("res://assets/art/ui/icon_pumpkin.png"),
+	"land": preload("res://assets/art/ui/icon_land.png"),
 }
 const COLORS := {
 	"coins": Color("f6c343"),
 	"seeds": Color("8bc34a"),
 	"pumpkins": Color("ff8a3d"),
+	"land": Color("b07a4a"),
 }
 
 var _labels := {}
+var _toast: Label
+var _toast_tween: Tween
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	for key in ICONS:
 		add_child(_make_pill(key))
+	_make_toast()
+	Events.show_message.connect(_show_message)
+
+# message bubble under the bar (errors like "No pumpkins to sell!")
+func _make_toast() -> void:
+	_toast = Label.new()
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.add_theme_font_size_override("font_size", 18)
+	_toast.add_theme_color_override("font_color", Color("ffe3e3"))
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.55, 0.12, 0.15, 0.9)
+	box.border_color = Color("ff8a8a")
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(12)
+	box.content_margin_left = 14
+	box.content_margin_right = 14
+	box.content_margin_top = 4
+	box.content_margin_bottom = 4
+	_toast.add_theme_stylebox_override("normal", box)
+	_toast.modulate.a = 0.0
+	add_child.call_deferred(_toast)
+	_toast.top_level = true          # not laid out by the bar's row
+
+func _show_message(text: String) -> void:
+	_toast.text = text
+	_toast.reset_size()
+	var vp := get_viewport_rect().size
+	_toast.position = Vector2((vp.x - _toast.size.x) / 2.0, global_position.y + size.y + 10.0)
+	if _toast_tween:
+		_toast_tween.kill()
+	_toast.modulate.a = 1.0
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(1.6)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
 
 func _make_pill(key: String) -> PanelContainer:
 	var pill := PanelContainer.new()
@@ -63,10 +101,14 @@ func _process(_delta: float) -> void:
 	_show_value("coins", GameState.money)
 	if interaction != null:
 		_show_value("seeds", interaction.get("pouch_seeds"))
-		_show_value("pumpkins", interaction.get("basket_crops"))
+		_show_value("land", interaction.get("land"))
+		if interaction.has_method("pumpkin_total"):
+			_show_value("pumpkins", interaction.pumpkin_total())
 
 func _show_value(key: String, value) -> void:
-	var t := str(int(value if value != null else 0))
+	var v: float = float(value) if value != null else 0.0
+	# whole numbers show as "3", fractions as "1.2"
+	var t := str(int(v)) if is_equal_approx(v, roundf(v)) else String.num(v, 2)
 	var label: Label = _labels[key]
 	if label.text != t:
 		label.text = t

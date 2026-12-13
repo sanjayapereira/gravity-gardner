@@ -6,4 +6,4 @@
 
 [node name="AnimatedSprite2D" parent="." unique_id=2090491180 instance=ExtResource("1_76uac")]
 position = Vector2(112, 123.00001)
-animation = &"buy_sell"
+animation = &"tosell_lft"

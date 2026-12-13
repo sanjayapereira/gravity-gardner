@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://c6faxqycwvuuh"]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" uid="uid://dddqqqu6uj1wk" path="res://assets/art/animation_images/plant_dry_waving.png" id="1_51v8y"]
-[ext_resource type="Script" uid="uid://dee0ttdx1vua7" path="res://scripts/world/planet.gd" id="1_sk0vm"]
+[ext_resource type="Script" uid="uid://b18ilgjchn4pj" path="res://scripts/farming/plant.gd" id="1_sk0vm"]
 [ext_resource type="Texture2D" uid="uid://6o722r170cmb" path="res://assets/art/animation_images/plant_wilt.png" id="2_iw70c"]
 [ext_resource type="Texture2D" uid="uid://dy401llyobl4" path="res://assets/art/animation_images/plant_grow.png" id="3_s13co"]
 [ext_resource type="Texture2D" uid="uid://dim8llvlrai3v" path="res://assets/art/animation_images/flower_waving.png" id="4_rgexm"]
