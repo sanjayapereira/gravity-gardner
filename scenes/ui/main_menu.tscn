@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="8_click_sfx"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/ambient_garden.mp3" id="9_menu_music"]
 
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_planet.png" id="90_planet_icon"]
+
 [sub_resource type="Gradient" id="Gradient_sky"]
 offsets = PackedFloat32Array(0, 0.55, 1)
 colors = PackedColorArray(0.094, 0.102, 0.212, 1, 0.165, 0.176, 0.345, 1, 0.294, 0.251, 0.459, 1)
@@ -431,6 +433,25 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
 theme_override_font_sizes/font_size = 16
 text = "Beware of Storms: The stall closes, you can't plant, controls go wild and the soil dries. Water again fast!"
+autowrap_mode = 3
+
+[node name="Rule4" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule4"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("90_planet_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Rule4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Walking (WASD): The world spins, so keys follow the SCREEN - press the key pointing where you want to go. On top: D = clockwise, A = anticlockwise. At the bottom it flips. On the sides use W (up) / S (down)."
 autowrap_mode = 3
 
 [node name="GotItButton" type="Button" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
