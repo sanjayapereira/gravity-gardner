@@ -10,7 +10,7 @@ const KEYS := [
 	["P", "Plant 5 seeds (garden)"],
 	["F", "Fill water (well)"],
 	["O", "Water a land (garden)"],
-	["C", "Camera follow"],
+	["C", "Camera: farmer / whole planet"],
 	["Wheel", "Zoom"],
 ]
 

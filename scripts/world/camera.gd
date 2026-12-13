@@ -3,7 +3,8 @@ extends Camera2D
 @export var planet: Node2D
 @export var gardener: Node2D
 
-@export var locked_to_gardener := false   # start state, press C to toggle
+@export var locked_to_gardener := true    # start following the farmer, press C to switch to whole-planet view
+@export var follow_zoom := 1.0            # zoom while following the farmer
 @export var min_zoom := 0.4
 @export var max_zoom := 3.0
 @export var zoom_factor := 1.12           # zoom change per mouse wheel notch
@@ -29,9 +30,9 @@ func _ready() -> void:
 		var view := get_viewport_rect().size
 		var need: float = (planet.radius + fit_margin) * 2.0
 		start_zoom = clampf(minf(view.x, view.y) / need, min_zoom, max_zoom)
-	zoom = Vector2(start_zoom, start_zoom)
-	target_zoom = start_zoom
-	cam_pos = planet.global_position
+	target_zoom = follow_zoom if locked_to_gardener else start_zoom
+	zoom = Vector2(target_zoom, target_zoom)
+	cam_pos = gardener.global_position if (locked_to_gardener and gardener != null) else planet.global_position
 	global_position = cam_pos
 	Events.storm_started.connect(func(): shake = 12.0)
 
@@ -48,11 +49,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_MINUS, KEY_KP_SUBTRACT:
 				_zoom_by(1.0 / (zoom_factor * 1.1), false)
 			KEY_0:
-				target_zoom = start_zoom
+				target_zoom = follow_zoom if locked_to_gardener else start_zoom
 				_recentering = true
 			KEY_C:
 				locked_to_gardener = not locked_to_gardener
-				_recentering = false
+				target_zoom = follow_zoom if locked_to_gardener else start_zoom
+				_recentering = not locked_to_gardener
 				print("Camera locked to gardener: ", locked_to_gardener)
 			KEY_R:
 				locked_to_gardener = false
