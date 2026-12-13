@@ -35,8 +35,8 @@ var land := 1              # each land = plants_per_batch spots in the garden
 
 func _ready() -> void:
 	GameState.money = start_money
-	Events.storm_started.connect(func(): _say("STORM! Controls or planet spin will go crazy for a few seconds!"))
-	Events.storm_ended.connect(func(): _say("Storm passed - back to normal"))
+	Events.storm_started.connect(_on_storm_started)
+	Events.storm_ended.connect(_on_storm_ended)
 	await get_tree().process_frame
 	_apply_land()
 	# the water basket starts next to the well (pick up with E, fill with F)
@@ -175,6 +175,28 @@ func _pickup_or_drop() -> void:
 		_sync()
 		gardener.play_action("pickup")
 
+var storming := false
+
+func _on_storm_started() -> void:
+	storming = true
+	var dried := 0
+	for p in get_tree().get_nodes_in_group("plants"):
+		if p.has_method("dry_out") and p.dry_out():
+			dried += 1
+	if dried > 0:
+		_say("STORM! The soil dried out - water your plants again (O) before they die!")
+	else:
+		_say("STORM! Stall closed, no planting until it passes")
+
+func _on_storm_ended() -> void:
+	storming = false
+	_say("Storm passed - stall open, you can plant again")
+
+func _stall_closed() -> bool:
+	if storming:
+		_say("The stall is closed during the storm!")
+	return storming
+
 func _sfx(sfx_name: String) -> void:
 	var am := get_node_or_null("../AudioManager")
 	if am and am.has_method("play_sfx"):
@@ -189,6 +211,8 @@ func _add_money(amount: float) -> void:
 
 # ---------- B: buy seeds at the stall ----------
 func _buy() -> void:
+	if _stall_closed():
+		return
 	if not _in_zone("market"):
 		_say("Go to the stall to buy seeds")
 		return
@@ -214,6 +238,8 @@ func _apply_land() -> void:
 		g.arc_degrees = land * land_degrees
 
 func _buy_land() -> void:
+	if _stall_closed():
+		return
 	if not _in_zone("market"):
 		_say("Go to the stall to buy land")
 		return
@@ -231,6 +257,8 @@ func _buy_land() -> void:
 
 # ---------- V: sell pumpkins at the stall ----------
 func _sell() -> void:
+	if _stall_closed():
+		return
 	if not _in_zone("market"):
 		_say("Go to the stall to sell pumpkins")
 		return
@@ -275,6 +303,9 @@ func _free_spots(garden: Node2D) -> Array[float]:
 	return spots
 
 func _plant() -> void:
+	if storming:
+		_say("Too windy to plant! Wait for the storm to pass")
+		return
 	if pouch_seeds <= 0:
 		_say("No seeds! Buy some at the stall")
 		return

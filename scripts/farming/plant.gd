@@ -32,6 +32,7 @@ var planet: Node2D
 var land_id := 0
 var stage: int = Stage.GROWING
 var watered := false
+var _dried := false   # storm dried the soil: skip to wilt / dry_waving
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var _plant_frames: SpriteFrames
@@ -72,14 +73,21 @@ func _wait(seconds: float) -> void:
 
 func _life() -> void:
 	await _show_once("plant_grow")
-	await _wait(wave_delay)
-	if not is_inside_tree(): return
+	var wait_left := wave_delay
+	while wait_left > 0.0 and not _dried:
+		await _wait(0.1)
+		if not is_inside_tree(): return
+		wait_left -= 0.1
 
 	stage = Stage.WAVING
 	_show("plant_waving")
 	started_waving.emit(self)
-	await _wait(water_window)
-	if not is_inside_tree(): return
+	var window_left := water_window
+	while window_left > 0.0 and not _dried:   # a storm ends the window early
+		await _wait(0.1)
+		if not is_inside_tree(): return
+		window_left -= 0.1
+	_dried = false
 
 	if not watered:
 		stage = Stage.WILTING              # last chance: watering now still saves it
@@ -126,6 +134,17 @@ func _grow_pumpkin() -> void:
 	stage = Stage.DEAD
 	wasted.emit(self)
 	queue_free()
+
+## Storm dries the soil: a watered plant that has no pumpkin yet loses its water
+## and goes straight to plant wilt -> dry_waving. Water it again there to save it.
+## Returns true if this plant was dried.
+func dry_out() -> bool:
+	if stage != Stage.GROWING and stage != Stage.WAVING:
+		return false
+	watered = false
+	_dried = true
+	modulate = Color.WHITE
+	return true
 
 ## True while watering still helps (also while wilting / dry_waving: it saves the plant).
 func can_water() -> bool:
