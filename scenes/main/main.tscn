@@ -150,10 +150,14 @@ script = ExtResource("8_compass")
 planet = NodePath("../../Planet")
 
 [node name="DiamondBar" type="PanelContainer" parent="HUD" node_paths=PackedStringArray("interaction")]
-offset_left = 116.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
 offset_top = 14.0
-offset_right = 300.0
+offset_right = -14.0
 offset_bottom = 100.0
+grow_horizontal = 0
 script = ExtResource("62_diamond")
 interaction = NodePath("../../Interaction")
 
