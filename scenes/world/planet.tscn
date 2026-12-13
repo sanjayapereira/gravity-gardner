@@ -1,7 +1,17 @@
 [gd_scene format=3 uid="uid://bsvdbdjoxpf2p"]
 
 [ext_resource type="Script" uid="uid://dee0ttdx1vua7" path="res://scripts/world/planet.gd" id="1_447oe"]
+[ext_resource type="Texture2D" uid="uid://bqtji1dkbuae1" path="res://assets/art/planet/OIP.webp" id="2_gpobt"]
 
 [node name="Planet" type="Node2D" unique_id=360682798]
 scale = Vector2(0.99006915, 0.9477278)
 script = ExtResource("1_447oe")
+radius = 10.0
+base_spin = 10.0
+
+[node name="planet" type="Sprite2D" parent="." unique_id=459652409]
+visible = false
+show_behind_parent = true
+position = Vector2(4.040161, 4.2206116)
+scale = Vector2(2.3730314, 2.476788)
+texture = ExtResource("2_gpobt")

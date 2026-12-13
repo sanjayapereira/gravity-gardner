@@ -1,40 +1,108 @@
 [gd_scene format=3 uid="uid://d0c435hdocfrj"]
 
-[ext_resource type="Script" uid="uid://chujso4ck5my6" path="res://scenes/main/camera.gd" id="1_6q06x"]
 [ext_resource type="PackedScene" uid="uid://bsvdbdjoxpf2p" path="res://scenes/world/planet.tscn" id="1_iuonh"]
+[ext_resource type="Script" uid="uid://cmst6s1rlysf5" path="res://scripts/world/camera.gd" id="1_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://c5sqj1ae3xnka" path="res://scenes/world/gardner.tscn" id="2_k2fmo"]
-[ext_resource type="Script" uid="uid://huat3fiyym2y" path="res://scripts/world/storm_manager.gd" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bvi764hvlk4mq" path="res://scenes/farming/well.tscn" id="3_hujxm"]
 [ext_resource type="Script" uid="uid://dlg21n4urxa70" path="res://scripts/world/game_manager.gd" id="4_l3cfh"]
+[ext_resource type="Script" uid="uid://b25elwrtgpshx" path="res://scripts/world/interaction.gd" id="6_ow5a4"]
+[ext_resource type="PackedScene" path="res://scenes/farming/plant.tscn" id="7_hujxm"]
 
-[ext_resource type="Script" path="res://scripts/ui/compass.gd" id="5_compass"]
+[ext_resource type="Script" uid="uid://c6n3egygsubsj" path="res://scripts/ui/compass.gd" id="8_compass"]
+
+[ext_resource type="Script" path="res://scripts/world/zone.gd" id="9_zone"]
+[ext_resource type="Texture2D" path="res://assets/art/buildings/market_stall.png" id="10_stall"]
+[ext_resource type="Texture2D" path="res://assets/art/buildings/well.png" id="11_well"]
+[ext_resource type="Texture2D" path="res://assets/art/buildings/store_room.png" id="12_store"]
+[ext_resource type="Script" path="res://scripts/ui/top_bar.gd" id="13_topbar"]
+
+[sub_resource type="RectangleShape2D" id="Zone_garden"]
+size = Vector2(340, 90)
+
+[sub_resource type="RectangleShape2D" id="Zone_market"]
+size = Vector2(140, 90)
+
+[sub_resource type="RectangleShape2D" id="Zone_store"]
+size = Vector2(160, 90)
+
+[sub_resource type="RectangleShape2D" id="Zone_well"]
+size = Vector2(110, 90)
 
 [node name="Main" type="Node2D" unique_id=922493011]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756 node_paths=PackedStringArray("gardener")]
-script = ExtResource("1_6q06x")
-follow_gardener = true
-gardener = NodePath("../Gardner")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756 node_paths=PackedStringArray("planet", "gardener")]
+script = ExtResource("1_ow5a4")
+planet = NodePath("../Planet")
+gardener = NodePath("../Gardener")
 
 [node name="Planet" parent="." unique_id=360682798 instance=ExtResource("1_iuonh")]
-position = Vector2(-91, -1)
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
 radius = 500.0
 base_spin = 0.05
 
-[node name="Plants2" type="Node2D" parent="Planet" unique_id=89945888]
+[node name="Plants" type="Node2D" parent="Planet" unique_id=89945888]
+position = Vector2(-134.33406, -422.06216)
 
-[node name="Gardner" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet", "moon") instance=ExtResource("2_k2fmo")]
-position = Vector2(109, 69)
+[node name="Well" parent="Planet" unique_id=939075542 instance=ExtResource("3_hujxm")]
+visible = false
+position = Vector2(1.9157088, -2)
+scale = Vector2(0.9578544, 1)
+
+[node name="GardenZone" type="Area2D" parent="Planet"]
+position = Vector2(0, -510)
+script = ExtResource("9_zone")
+arc_degrees = 36.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/GardenZone"]
+shape = SubResource("Zone_garden")
+
+[node name="StallZone" type="Area2D" parent="Planet"]
+position = Vector2(0, 510)
+rotation = 3.14159
+script = ExtResource("9_zone")
+kind = "market"
+texture = ExtResource("10_stall")
+editor_color = Color(0.95, 0.7, 0.2, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StallZone"]
+shape = SubResource("Zone_market")
+
+[node name="WellZone" type="Area2D" parent="Planet"]
+position = Vector2(441.7, 255.0)
+rotation = 2.0944
+script = ExtResource("9_zone")
+kind = "well"
+texture = ExtResource("11_well")
+editor_color = Color(0.3, 0.6, 1, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/WellZone"]
+shape = SubResource("Zone_well")
+
+[node name="StoreZone" type="Area2D" parent="Planet"]
+position = Vector2(-441.7, 255.0)
+rotation = 4.1888
+script = ExtResource("9_zone")
+kind = "store"
+texture = ExtResource("12_store")
+editor_color = Color(0.8, 0.5, 0.9, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StoreZone"]
+shape = SubResource("Zone_store")
+
+[node name="Gardener" parent="." unique_id=1627085259 node_paths=PackedStringArray("planet") instance=ExtResource("2_k2fmo")]
+position = Vector2(658.99994, -48)
 planet = NodePath("../Planet")
-moon = NodePath("")
 walk_speed = 0.5
-
-[node name="StormManager" type="Node" parent="." unique_id=891551971 node_paths=PackedStringArray("planet", "gardener")]
-script = ExtResource("3_k2fmo")
-planet = NodePath("../Planet")
-gardener = NodePath("../Gardner")
 
 [node name="GameManager" type="Node" parent="." unique_id=1232853311]
 script = ExtResource("4_l3cfh")
+
+[node name="Interaction" type="Node" parent="." unique_id=337101920 node_paths=PackedStringArray("planet", "gardener")]
+script = ExtResource("6_ow5a4")
+planet = NodePath("../Planet")
+gardener = NodePath("../Gardener")
+plant_scene = ExtResource("7_hujxm")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -43,5 +111,18 @@ offset_left = 16.0
 offset_top = 16.0
 offset_right = 106.0
 offset_bottom = 106.0
-script = ExtResource("5_compass")
+script = ExtResource("8_compass")
 planet = NodePath("../../Planet")
+
+[node name="TopBar" type="HBoxContainer" parent="HUD" node_paths=PackedStringArray("interaction")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 12.0
+offset_right = 150.0
+offset_bottom = 48.0
+grow_horizontal = 2
+alignment = 1
+script = ExtResource("13_topbar")
+interaction = NodePath("../../Interaction")
