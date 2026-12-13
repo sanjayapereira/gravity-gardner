@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_loading_script"]
+[ext_resource type="Texture2D" path="res://assets/art/planet/planet_base.png" id="2_planet_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/gardener.png" id="3_gardener_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/compass_arrow.png" id="4_compass_tex"]
+
+[sub_resource type="Gradient" id="Gradient_horizon_glow"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.9569, 0.8863, 0.5216, 0.22, 0.5333, 0.7529, 0.4392, 0.1, 0.1176, 0.1176, 0.1804, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_horizon_glow"]
+gradient = SubResource("Gradient_horizon_glow")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_star_twinkle"]
+offsets = PackedFloat32Array(0, 0.35, 0.65, 1)
+colors = PackedColorArray(0.9569, 0.8863, 0.5216, 0, 0.9569, 0.8863, 0.5216, 0.85, 0.9569, 0.8863, 0.5216, 0.85, 0.9569, 0.8863, 0.5216, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.1647, 0.1451, 0.2196, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0784, 0.0706, 0.1137, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.5333, 0.7529, 0.4392, 1)
+border_width_bottom = 6
+border_color = Color(0.3216, 0.5451, 0.2667, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+expand_margin_left = -4.0
+expand_margin_top = -4.0
+expand_margin_right = -4.0
+expand_margin_bottom = -4.0
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_loading_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1176, 0.1176, 0.1804, 1)
+
+[node name="HorizonGlow" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_horizon_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, 360)
+amount = 48
+lifetime = 3.2
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(640, 360)
+gravity = Vector2(0, 0)
+scale_amount_min = 1.6
+scale_amount_max = 3.8
+color_ramp = SubResource("Gradient_star_twinkle")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainVBox/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9569, 0.8863, 0.5216, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.05, 0.1, 0.9)
+theme_override_colors/font_outline_color = Color(0.0784, 0.0706, 0.1137, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "GRAVITY GARDENER"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MainVBox/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5333, 0.7529, 0.4392, 1)
+theme_override_colors/font_outline_color = Color(0.0784, 0.0706, 0.1137, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Tending a tiny world..."
+horizontal_alignment = 1
+
+[node name="PreviewHolder" type="Control" parent="CenterContainer/MainVBox"]
+custom_minimum_size = Vector2(260, 260)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="PreviewCenter" type="Node2D" parent="CenterContainer/MainVBox/PreviewHolder"]
+position = Vector2(130, 150)
+
+[node name="PlanetSprite" type="Sprite2D" parent="CenterContainer/MainVBox/PreviewHolder/PreviewCenter"]
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_planet_tex")
+
+[node name="GardenerSprite" type="Sprite2D" parent="CenterContainer/MainVBox/PreviewHolder/PreviewCenter"]
+position = Vector2(0, -116)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_gardener_tex")
+
+[node name="CompassArrow" type="Sprite2D" parent="CenterContainer/MainVBox/PreviewHolder/PreviewCenter"]
+position = Vector2(0, -152)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_compass_tex")
+
+[node name="LoadingSection" type="VBoxContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BarContainer" type="Control" parent="CenterContainer/MainVBox/LoadingSection"]
+custom_minimum_size = Vector2(460, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="LoadingBar" type="ProgressBar" parent="CenterContainer/MainVBox/LoadingSection/BarContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 0.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/MainVBox/LoadingSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9569, 0.8863, 0.5216, 0.95)
+theme_override_colors/font_outline_color = Color(0.0784, 0.0706, 0.1137, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Planting seeds... 0%"
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1176, 0.1176, 0.1804, 0)
