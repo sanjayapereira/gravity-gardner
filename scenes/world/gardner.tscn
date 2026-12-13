@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://dpgcdpj1uqqo1" path="res://scripts/world/gardener.gd" id="1_f5f74"]
 [ext_resource type="PackedScene" uid="uid://qh8qblwfi5kr" path="res://scenes/farming/scene/main_charactor.tscn" id="2_farmer"]
 
+[sub_resource type="CircleShape2D" id="Feet_shape"]
+radius = 12.0
+
 [node name="Gardner" type="Node2D" unique_id=1627085259]
 script = ExtResource("1_f5f74")
 
 [node name="Sprite" parent="." unique_id=860574412 instance=ExtResource("2_farmer")]
-position = Vector2(23, -5)
-scale = Vector2(1.71875, 1.71875)
-animation = &"default"
-frame_progress = 0.0
+position = Vector2(0, -55)
+scale = Vector2(2.4062502, 2.4062502)
+
+[node name="Feet" type="Area2D" parent="." unique_id=1689298697]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Feet" unique_id=2124787284]
+shape = SubResource("Feet_shape")

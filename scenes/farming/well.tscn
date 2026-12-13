@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvi764hvlk4mq"]
+
+[ext_resource type="Script" uid="uid://d07ibyhhivgtw" path="res://scripts/farming/well.gd" id="1_3xofr"]
+
+[node name="Well" type="Node2D" unique_id=939075542]
+script = ExtResource("1_3xofr")
