@@ -22,11 +22,11 @@ enum Stage { GROWING, WAVING, FRUITING, RIPE, OVERSIZE, ROTTING, WILTING, DEAD }
 const FRUIT_SCENE := preload("res://scenes/farming/plants.tscn")
 
 @export var wave_delay := 5.0       # after plant_grow, before waving starts
-@export var water_window := 8.0     # plant_waving time: water during this
-@export var dry_time := 10.0        # dry_waving time before it disappears
-@export var storm_dry_time := 20.0  # dry_waving time when a storm dried the soil
-@export var ripe_time := 20.0       # pumpkin_star: best price
-@export var over_time := 10.0       # pumpkin_oversize: last chance (rotten price)
+@export var water_window := 20.0     # plant_waving time: water during this
+@export var dry_time := 30.0        # dry_waving time before it disappears
+@export var storm_dry_time := 40.0  # dry_waving time when a storm dried the soil
+@export var ripe_time := 30.0       # pumpkin_star: best price
+@export var over_time := 20.0       # pumpkin_oversize: last chance (rotten price)
 @export var sprite_scale := 1.5
 
 var planet: Node2D
