@@ -71,7 +71,7 @@ func _build() -> void:
 	restart.pressed.connect(_restart)
 	row.add_child(restart)
 	var close := _button(CLOSE)
-	close.pressed.connect(func(): get_tree().quit())
+	close.pressed.connect(_go_to_menu)
 	row.add_child(close)
 
 func _button(tex: Texture2D) -> AnimButton:
@@ -101,3 +101,8 @@ func _process(delta: float) -> void:
 	if f >= _sign_frames.size():
 		f = _sign_frames.size() - 2 + (f % 2)
 	_sign.texture = _sign_frames[f]
+
+## Close: back to the main menu (quit() does nothing in a web browser)
+func _go_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
