@@ -34,6 +34,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="48_sfx"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/win.mp3" id="49_sfx"]
 
+[ext_resource type="Script" path="res://scripts/world/star_sky.gd" id="60_sky"]
+
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
 size = Vector2(340, 90)
 
@@ -47,6 +49,16 @@ size = Vector2(160, 90)
 size = Vector2(110, 90)
 
 [node name="Main" type="Node2D" unique_id=922493011]
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="StarSky" type="Control" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("60_sky")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1510041756 node_paths=PackedStringArray("planet", "gardener")]
 script = ExtResource("1_ow5a4")
