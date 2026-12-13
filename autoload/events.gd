@@ -8,3 +8,4 @@ signal storm_started
 signal storm_ended
 signal game_won
 signal game_lost
+signal crops_died             # plants died without water: play the crops_died notice

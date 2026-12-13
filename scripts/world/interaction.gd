@@ -479,7 +479,8 @@ func _tell_once(p: Node2D, what: String, text: String) -> bool:
 
 func _on_plant_died(p: Node2D) -> void:
 	if _tell_once(p, "died", "Your plants died! Water them in time"):
-		await get_tree().create_timer(2.2).timeout
+		Events.crops_died.emit()
+		await get_tree().create_timer(3.2).timeout   # let the crops_died animation finish
 		_check_survival()
 
 func _on_plant_wasted(p: Node2D) -> void:

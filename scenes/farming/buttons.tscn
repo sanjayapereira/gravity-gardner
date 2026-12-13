@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b47pihwncyfb2" path="res://assets/art/animation_images/game_over.png" id="2_e7udm"]
 [ext_resource type="Texture2D" uid="uid://6ckqgim617u5" path="res://assets/art/animation_images/button_pause.png" id="3_cqd14"]
 [ext_resource type="Texture2D" uid="uid://b7bklw8oufu7s" path="res://assets/art/animation_images/button_restart.png" id="4_452ft"]
+[ext_resource type="Texture2D" uid="uid://usme3d27sg8r" path="res://assets/art/animation_images/crops_died.png" id="4_e7udm"]
 [ext_resource type="Texture2D" uid="uid://dxwr2fmsql1mt" path="res://assets/art/animation_images/button_resume.png" id="5_vge2r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ck4cg"]
@@ -101,6 +102,38 @@ region = Rect2(480, 0, 80, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_mr25p"]
 atlas = ExtResource("3_cqd14")
 region = Rect2(560, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqd14"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(0, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_452ft"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(160, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vge2r"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(320, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0scl"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(480, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_221cu"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(640, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8smy3"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(800, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilyp5"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(960, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xifx4"]
+atlas = ExtResource("4_e7udm")
+region = Rect2(1120, 0, 160, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_axnh3"]
 atlas = ExtResource("4_452ft")
@@ -262,6 +295,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_cqd14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_452ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vge2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0scl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_221cu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8smy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilyp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xifx4")
+}],
+"loop": 1,
+"name": &"plant_dead",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_axnh3")
 }, {
 "duration": 1.0,
@@ -325,6 +387,5 @@ animations = [{
 position = Vector2(75.583336, 66.166664)
 scale = Vector2(1.9270833, 1.9270833)
 sprite_frames = SubResource("SpriteFrames_p2aoe")
-animation = &"pause_btn"
-frame = 4
-frame_progress = 0.5460112
+animation = &"plant_dead"
+frame_progress = 0.46808913

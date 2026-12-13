@@ -36,6 +36,8 @@
 
 [ext_resource type="Script" path="res://scripts/world/star_sky.gd" id="60_sky"]
 
+[ext_resource type="Script" path="res://scripts/ui/crops_died_popup.gd" id="61_cropsdied"]
+
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
 size = Vector2(340, 90)
 
@@ -268,3 +270,6 @@ stream = ExtResource("48_sfx")
 
 [node name="WinSFX" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("49_sfx")
+
+[node name="CropsDied" type="CanvasLayer" parent="."]
+script = ExtResource("61_cropsdied")
