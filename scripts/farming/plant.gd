@@ -24,6 +24,7 @@ const FRUIT_SCENE := preload("res://scenes/farming/plants.tscn")
 @export var wave_delay := 5.0       # after plant_grow, before waving starts
 @export var water_window := 8.0     # plant_waving time: water during this
 @export var dry_time := 10.0        # dry_waving time before it disappears
+@export var storm_dry_time := 20.0  # dry_waving time when a storm dried the soil
 @export var ripe_time := 20.0       # pumpkin_star: best price
 @export var over_time := 10.0       # pumpkin_oversize: last chance (rotten price)
 @export var sprite_scale := 1.5
@@ -32,6 +33,7 @@ var planet: Node2D
 var land_id := 0
 var stage: int = Stage.GROWING
 var watered := false
+var _storm_hit := false   # dried by a storm: longer dry_waving
 var _dried := false   # storm dried the soil: skip to wilt / dry_waving
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -95,7 +97,8 @@ func _life() -> void:
 		if not is_inside_tree(): return
 		if not watered:
 			_show("dry_waving")
-			var left := dry_time
+			var left := storm_dry_time if _storm_hit else dry_time
+			_storm_hit = false
 			while left > 0.0 and not watered:   # watered during dry_waving -> saved
 				await _wait(0.1)
 				if not is_inside_tree(): return
@@ -143,6 +146,7 @@ func dry_out() -> bool:
 		return false
 	watered = false
 	_dried = true
+	_storm_hit = true
 	modulate = Color.WHITE
 	return true
 
