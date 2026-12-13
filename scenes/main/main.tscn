@@ -19,6 +19,21 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_button.gd" id="15_pause"]
 [ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="16_gameover"]
 
+[ext_resource type="Script" path="res://scripts/world/storm_manager.gd" id="30_storm"]
+[ext_resource type="Script" path="res://scripts/vfx/storm_vfx.gd" id="31_stormvfx"]
+[ext_resource type="Script" path="res://scripts/audio/audio_manager.gd" id="32_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ambient_garden.mp3" id="33_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/plant.mp3" id="40_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/water.mp3" id="41_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/refill.mp3" id="42_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/harvest.mp3" id="43_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/sell.mp3" id="44_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/upgrade.mp3" id="45_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/storm.mp3" id="46_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/overgrow.mp3" id="47_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="48_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/win.mp3" id="49_sfx"]
+
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
 size = Vector2(340, 90)
 
@@ -154,3 +169,90 @@ script = ExtResource("15_pause")
 
 [node name="GameOver" type="CanvasLayer" parent="."]
 script = ExtResource("16_gameover")
+
+[node name="WaterDroplets" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.85
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 45.0
+initial_velocity_max = 95.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0.306, 0.659, 0.871, 0.9)
+
+[node name="StormManager" type="Node" parent="." node_paths=PackedStringArray("planet", "gardener")]
+script = ExtResource("30_storm")
+planet = NodePath("../Planet")
+gardener = NodePath("../Gardener")
+
+[node name="StormVFX" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("31_stormvfx")
+
+[node name="StormTint" type="ColorRect" parent="StormVFX"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.29, 0.145, 0.455, 0)
+
+[node name="StormWindParticles" type="CPUParticles2D" parent="StormVFX"]
+position = Vector2(-40, 360)
+emitting = false
+amount = 40
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(20, 380)
+direction = Vector2(1, 0.15)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 650.0
+initial_velocity_max = 950.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.85, 0.78, 0.98, 0.45)
+
+[node name="AudioManager" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("32_audio")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("33_music")
+autoplay = true
+
+[node name="PlantSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("40_sfx")
+
+[node name="WaterSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("41_sfx")
+
+[node name="RefillSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("42_sfx")
+
+[node name="HarvestSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("43_sfx")
+
+[node name="SellSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("44_sfx")
+
+[node name="UpgradeSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("45_sfx")
+
+[node name="StormSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("46_sfx")
+
+[node name="OvergrowSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("47_sfx")
+
+[node name="UIClickSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("48_sfx")
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("49_sfx")

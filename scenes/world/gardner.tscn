@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dpgcdpj1uqqo1" path="res://scripts/world/gardener.gd" id="1_f5f74"]
 [ext_resource type="PackedScene" uid="uid://qh8qblwfi5kr" path="res://scenes/farming/scene/main_charactor.tscn" id="2_farmer"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/walking.mp3" id="3_walk"]
+[ext_resource type="Script" path="res://scripts/audio/footsteps_sfx.gd" id="4_steps"]
 
 [sub_resource type="CircleShape2D" id="Feet_shape"]
 radius = 12.0
@@ -17,3 +19,7 @@ scale = Vector2(2.4062502, 2.4062502)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Feet" unique_id=2124787284]
 shape = SubResource("Feet_shape")
+
+[node name="WalkingSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_walk")
+script = ExtResource("4_steps")
