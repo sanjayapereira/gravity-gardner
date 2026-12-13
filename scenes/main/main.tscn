@@ -38,6 +38,9 @@
 
 [ext_resource type="Script" path="res://scripts/ui/crops_died_popup.gd" id="61_cropsdied"]
 
+[ext_resource type="Script" path="res://scripts/ui/diamond_bar.gd" id="62_diamond"]
+[ext_resource type="Script" path="res://scripts/ui/reward_popup.gd" id="63_reward"]
+
 [sub_resource type="RectangleShape2D" id="Zone_garden"]
 size = Vector2(340, 90)
 
@@ -145,6 +148,14 @@ offset_right = 106.0
 offset_bottom = 106.0
 script = ExtResource("8_compass")
 planet = NodePath("../../Planet")
+
+[node name="DiamondBar" type="PanelContainer" parent="HUD" node_paths=PackedStringArray("interaction")]
+offset_left = 116.0
+offset_top = 14.0
+offset_right = 300.0
+offset_bottom = 100.0
+script = ExtResource("62_diamond")
+interaction = NodePath("../../Interaction")
 
 [node name="TopBar" type="HBoxContainer" parent="HUD" node_paths=PackedStringArray("interaction")]
 anchors_preset = 5
@@ -273,3 +284,6 @@ stream = ExtResource("49_sfx")
 
 [node name="CropsDied" type="CanvasLayer" parent="."]
 script = ExtResource("61_cropsdied")
+
+[node name="RewardPopup" type="CanvasLayer" parent="."]
+script = ExtResource("63_reward")

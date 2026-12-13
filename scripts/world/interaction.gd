@@ -33,6 +33,57 @@ func pumpkin_total() -> int:
 	return basket_crops + basket_rotten + stored_good + stored_rot
 var land := 1              # each land = plants_per_batch spots in the garden
 
+# ---------- rewards: diamonds ----------
+# every 5 GOOD pumpkins sold = +0.1 diamond (kept in tenths so there are no float errors)
+const PUMPKINS_PER_DIAMOND := 5
+const REWARD_BIG_BUCKET := 8      # 0.8: one water covers 2 lands
+const REWARD_BIG_CARRY := 12      # 1.2: carry 10 pumpkins
+const REWARD_DOUBLE_PLANT := 16   # 1.6: plant 2 lands (10 plants) with one P
+var diamond_tenths := 0
+var good_sold_progress := 0       # good pumpkins sold toward the next 0.1
+var water_lands := 1              # lands one water covers
+var carry_max := 5                # pumpkins you can carry
+var plant_lands := 1              # lands one P press plants
+
+func diamonds() -> float:
+	return diamond_tenths / 10.0
+
+## the next reward the diamond bar should hint at: [tenths, text] or [] when all are unlocked
+func next_reward() -> Array:
+	if diamond_tenths < REWARD_BIG_BUCKET: return [REWARD_BIG_BUCKET, "Big bucket"]
+	if diamond_tenths < REWARD_BIG_CARRY: return [REWARD_BIG_CARRY, "Carry 10"]
+	if diamond_tenths < REWARD_DOUBLE_PLANT: return [REWARD_DOUBLE_PLANT, "Plant 10"]
+	return []
+
+func _count_good_sold(n: int) -> void:
+	good_sold_progress += n
+	while good_sold_progress >= PUMPKINS_PER_DIAMOND:
+		good_sold_progress -= PUMPKINS_PER_DIAMOND
+		diamond_tenths += 1
+		Events.diamond_gained.emit()
+		_check_rewards()
+
+func _check_rewards() -> void:
+	if diamond_tenths >= REWARD_BIG_BUCKET and water_lands < 2:
+		water_lands = 2
+		for pk in get_tree().get_nodes_in_group("pickups"):
+			if pk.kind == "bucket":
+				pk.scale = Vector2.ONE * BIG_BUCKET_SCALE
+		Events.reward_unlocked.emit("BIGGER BUCKET!", "One water now waters 2 lands at once")
+		_sfx("upgrade")
+	if diamond_tenths >= REWARD_BIG_CARRY and carry_max < 10:
+		carry_max = 10
+		Events.reward_unlocked.emit("STRONG ARMS!", "You can carry 10 pumpkins at once")
+		_sfx("upgrade")
+	if diamond_tenths >= REWARD_DOUBLE_PLANT and plant_lands < 2:
+		plant_lands = 2
+		Events.reward_unlocked.emit("DOUBLE PLANTING!", "Plant 2 lands (10 plants) with one P")
+		_sfx("upgrade")
+		if land < 2:
+			get_tree().create_timer(4.0).timeout.connect(func(): _say("You can plant 10 plants at once now - buy more land (N)!"))
+
+const BIG_BUCKET_SCALE := 3.6
+
 func _ready() -> void:
 	GameState.money = start_money
 	Events.storm_started.connect(_on_storm_started)
@@ -111,6 +162,8 @@ func _spawn_pickup(kind: String, amount: int, at_angle: float) -> void:
 	var pk := PickupItem.new()
 	pk.kind = kind
 	pk.amount = amount
+	if kind == "bucket" and water_lands >= 2:
+		pk.size_scale = BIG_BUCKET_SCALE
 	planet.add_child(pk)
 	pk.global_position = planet.global_position + Vector2.from_angle(at_angle) * planet.radius
 	pk.global_rotation = at_angle + PI / 2.0
@@ -131,7 +184,7 @@ func _pickup_or_drop() -> void:
 			gardener.play_action("drop")
 			return
 		if held == "" and stored_good + stored_rot > 0:
-			var take := plants_per_batch
+			var take := carry_max
 			basket_crops = mini(stored_good, take)
 			basket_rotten = mini(stored_rot, take - basket_crops)
 			stored_good -= basket_crops
@@ -277,6 +330,7 @@ func _sell() -> void:
 		_say("No pumpkins in hand! Bring some from the store room" if stored_good + stored_rot > 0 else "No pumpkins to sell!")
 		return
 	_add_money(basket_crops * good_pumpkin_price + basket_rotten * rot_pumpkin_price)
+	_count_good_sold(basket_crops)
 	basket_crops = 0
 	basket_rotten = 0
 	held = ""
@@ -327,7 +381,8 @@ func _plant() -> void:
 	if garden == null:
 		_say("Go to the garden to plant")
 		return
-	var count: int = mini(mini(pouch_seeds, plants_per_batch), _free_spots(garden).size())
+	var batch: int = plants_per_batch * plant_lands
+	var count: int = mini(mini(pouch_seeds, batch), _free_spots(garden).size())
 	if count <= 0:
 		_say("The garden is full!")
 		return
@@ -337,9 +392,10 @@ func _plant() -> void:
 
 	var spots := _free_spots(garden)            # planet turned a bit during the animation
 	count = mini(count, spots.size())
-	_next_land_id += 1
 	var first: Node2D = null
 	for i in count:
+		if i % plants_per_batch == 0:
+			_next_land_id += 1                    # every 5 plants = their own land (water / pick)
 		var a: float = spots[i]
 		var p: Node2D = plant_scene.instantiate()
 		p.planet = planet
@@ -355,6 +411,8 @@ func _plant() -> void:
 		if first == null:
 			first = p
 	pouch_seeds -= count
+	if plant_lands >= 2 and count <= plants_per_batch and land < 2:
+		get_tree().create_timer(2.5).timeout.connect(func(): _say("You can plant 10 at once - buy more land (N) to use it!"))
 	if pouch_seeds == 0 and held == "seeds":
 		held = ""                 # empty pouch disappears
 	_sync()
@@ -392,32 +450,64 @@ func _water() -> void:
 	if near == null:
 		_say("No plants here")
 		return
-	var targets: Array = []
-	var dying := false
-	for p in get_tree().get_nodes_in_group("plants"):
-		if p.land_id != near.land_id:
+	var lids: Array = [near.land_id]
+	if water_lands >= 2:
+		var second := _second_land(near.land_id)
+		if second != -1:
+			lids.append(second)
+	var done := 0
+	var normal_used := false
+	var storm_hit := false
+	for lid in lids:
+		var targets := _waterable(lid)
+		if targets.is_empty():
 			continue
-		if p.can_water() and not p.watered:
-			targets.append(p)
-		elif not p.can_water() and not p.watered:
-			dying = true
-	if targets.is_empty():
+		for p in targets:
+			p.water()
+		done += 1
+		if storm_lands.has(lid):
+			storm_lands.erase(lid)
+			storm_hit = true
+		else:
+			normal_used = true
+	if done == 0:
+		var dying := false
+		for p in get_tree().get_nodes_in_group("plants"):
+			if p.land_id == near.land_id and not p.can_water() and not p.watered:
+				dying = true
 		_say("Too late, these plants are dying" if dying else "This land is already watered")
 		return
-	for p in targets:
-		p.water()
-	if storm_lands.has(near.land_id):
-		# storm-dried land: one fill covers every storm land, water is used on the last one
-		storm_lands.erase(near.land_id)
-		_forget_gone_storm_lands()
-		if storm_lands.is_empty():
-			bucket_water -= 1
-		else:
-			_say("Storm land saved! Same water still works on %d more land(s)" % storm_lands.size())
-	else:
-		bucket_water -= 1   # normal watering: one basket = one land
+	_forget_gone_storm_lands()
+	# normal land: one water per press. storm lands: one fill covers them all, used on the last
+	if normal_used or (storm_hit and storm_lands.is_empty()):
+		bucket_water -= 1
+	elif storm_hit:
+		_say("Storm land saved! Same water still works on %d more land(s)" % storm_lands.size())
+	if done >= 2:
+		_say("Big bucket! Watered 2 lands at once")
 	_sfx("water")
 	gardener.play_action("watering")
+
+## plants of one land that still need water
+func _waterable(lid: int) -> Array:
+	var out: Array = []
+	for p in get_tree().get_nodes_in_group("plants"):
+		if p.land_id == lid and p.can_water() and not p.watered:
+			out.append(p)
+	return out
+
+## closest other land that needs water (for the big bucket), or -1
+func _second_land(skip: int) -> int:
+	var best := -1
+	var best_d := INF
+	for p in get_tree().get_nodes_in_group("plants"):
+		if p.land_id == skip or not p.can_water() or p.watered:
+			continue
+		var d: float = p.global_position.distance_to(gardener.global_position)
+		if d < best_d:
+			best_d = d
+			best = p.land_id
+	return best
 
 func _nearest_plant() -> Node2D:
 	var best: Node2D = null
@@ -443,8 +533,12 @@ func _pick_pumpkins() -> bool:
 			pick.append(p)
 	if pick.is_empty():
 		return false
-	if held != "":
-		_say("Hands full! Store or sell them first" if held == "pumpkins" else "Put down the " + _item_name(held) + " first")
+	if held == "pumpkins":
+		if basket_crops + basket_rotten + pick.size() > carry_max:
+			_say("Hands full! (max %d) Store or sell them first" % carry_max)
+			return true
+	elif held != "":
+		_say("Put down the " + _item_name(held) + " first")
 		return true
 	for p in pick:
 		if p.stage == p.Stage.RIPE:
