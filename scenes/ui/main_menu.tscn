@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" path="res://assets/art/planet/planet_base.png" id="2_planet_tex"]
 [ext_resource type="Texture2D" path="res://assets/art/planet/shadow_overlay.png" id="3_shadow_tex"]
 [ext_resource type="Texture2D" path="res://assets/art/gardener/gardener.png" id="4_gardener_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/gardener/compass_arrow.png" id="5_arrow_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/plants/glow_bloom_2_ripe.png" id="6_bloom_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/icon_water.png" id="7_water_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_seeds.png" id="5_arrow_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_water.png" id="6_bloom_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/gardener/compass_arrow.png" id="7_water_tex"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.mp3" id="8_click_sfx"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/ambient_garden.mp3" id="9_menu_music"]
 
@@ -392,7 +392,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
 theme_override_font_sizes/font_size = 16
-text = "Walk the Circle: Controls shift as you walk around the spinning planet—watch the red arrow above your head!"
+text = "Grow Pumpkins: Buy seeds at the stall (B), plant them in the garden (P), and buy more land to grow more (N)."
 autowrap_mode = 3
 
 [node name="Rule2" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
@@ -411,7 +411,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
 theme_override_font_sizes/font_size = 16
-text = "Sun & Shadow: Crops grow in the sunlit half (except Glow Bloom)."
+text = "Water & Harvest: Fill the basket at the well (F) and water each land (O). Pick ripe pumpkins (E), store or sell them (V)."
 autowrap_mode = 3
 
 [node name="Rule3" type="HBoxContainer" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
@@ -430,7 +430,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
 theme_override_font_sizes/font_size = 16
-text = "Water & Harvest: Refill at the Well, harvest ripe crops before they overgrow, and sell at the Market Stall."
+text = "Beware of Storms: The stall closes, you can't plant, controls go wild and the soil dries. Water again fast!"
 autowrap_mode = 3
 
 [node name="GotItButton" type="Button" parent="HowToPlayOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
