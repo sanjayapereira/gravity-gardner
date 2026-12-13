@@ -8,12 +8,14 @@ const ICONS := {
 	"coins": preload("res://assets/art/ui/icon_coin.png"),
 	"seeds": preload("res://assets/art/ui/icon_seeds.png"),
 	"pumpkins": preload("res://assets/art/ui/icon_pumpkin.png"),
+	"oversize": preload("res://assets/art/ui/icon_pumpkin_over.png"),
 	"land": preload("res://assets/art/ui/icon_land.png"),
 }
 const COLORS := {
 	"coins": Color("f6c343"),
 	"seeds": Color("8bc34a"),
 	"pumpkins": Color("ff8a3d"),
+	"oversize": Color("a8794a"),
 	"land": Color("b07a4a"),
 }
 
@@ -102,8 +104,9 @@ func _process(_delta: float) -> void:
 	if interaction != null:
 		_show_value("seeds", interaction.get("pouch_seeds"))
 		_show_value("land", interaction.get("land"))
-		if interaction.has_method("pumpkin_total"):
-			_show_value("pumpkins", interaction.pumpkin_total())
+		if interaction.has_method("good_total"):
+			_show_value("pumpkins", interaction.good_total())     # good pumpkins (1 coin)
+			_show_value("oversize", interaction.over_total())     # oversize pumpkins (0.2 coin)
 
 func _show_value(key: String, value) -> void:
 	var v: float = float(value) if value != null else 0.0

@@ -23,6 +23,12 @@ var basket_rotten := 0     # pumpkins in hands: rotten (picked while oversize)
 var stored_good := 0       # pumpkins in the store room
 var stored_rot := 0
 
+func good_total() -> int:          # good pumpkins: hands + store
+	return basket_crops + stored_good
+
+func over_total() -> int:          # oversize (rotten-price) pumpkins: hands + store
+	return basket_rotten + stored_rot
+
 func pumpkin_total() -> int:
 	return basket_crops + basket_rotten + stored_good + stored_rot
 var land := 1              # each land = plants_per_batch spots in the garden
@@ -415,6 +421,11 @@ func _on_plant_wasted(p: Node2D) -> void:
 		_check_survival()
 
 func _check_survival() -> void:
-	if GameState.money <= 0.0 and pumpkin_total() <= 0:
-		_say("You can't survive! No money and no pumpkins to sell")
-		Events.game_lost.emit()
+	# still has a chance if: coins, pumpkins (hands + store), seeds, or plants still alive
+	if GameState.money > 0.0 or pumpkin_total() > 0 or pouch_seeds > 0:
+		return
+	for p in get_tree().get_nodes_in_group("plants"):
+		if p.stage != p.Stage.DEAD and p.stage != p.Stage.ROTTING:   # wilting can still be saved
+			return
+	_say("You can't survive! No money and no pumpkins to sell")
+	Events.game_lost.emit()

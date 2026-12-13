@@ -7,6 +7,7 @@ extends Node2D
 ##     pumpkin_rot (once) -> "pumpkin wasted" -> removed
 ##   not watered:
 ##     plant wilt (once) -> dry_waving dry_time s -> removed
+##     (watering during plant wilt / dry_waving still saves it -> pumpkin path)
 ## Plants planted with one P press share a land_id (water / pick work per land).
 ## Animations come from plant.tscn; the pumpkin ones are borrowed from plants.tscn.
 
@@ -81,17 +82,25 @@ func _life() -> void:
 	if not is_inside_tree(): return
 
 	if not watered:
-		stage = Stage.WILTING              # too late to water now
+		stage = Stage.WILTING              # last chance: watering now still saves it
 		await _show_once("plant wilt")
 		if not is_inside_tree(): return
-		_show("dry_waving")
-		await _wait(dry_time)
-		if not is_inside_tree(): return
-		stage = Stage.DEAD
-		died.emit(self)
-		queue_free()                       # frees the spot for new seeds
-		return
+		if not watered:
+			_show("dry_waving")
+			var left := dry_time
+			while left > 0.0 and not watered:   # watered during dry_waving -> saved
+				await _wait(0.1)
+				if not is_inside_tree(): return
+				left -= 0.1
+		if not watered:
+			stage = Stage.DEAD
+			died.emit(self)
+			queue_free()                   # frees the spot for new seeds
+			return
 
+	_grow_pumpkin()
+
+func _grow_pumpkin() -> void:
 	stage = Stage.FRUITING
 	modulate = Color.WHITE
 	await _show_once("plant_fruit")
@@ -118,9 +127,9 @@ func _life() -> void:
 	wasted.emit(self)
 	queue_free()
 
-## True while watering still helps.
+## True while watering still helps (also while wilting / dry_waving: it saves the plant).
 func can_water() -> bool:
-	return stage == Stage.GROWING or stage == Stage.WAVING
+	return stage == Stage.GROWING or stage == Stage.WAVING or stage == Stage.WILTING
 
 func can_pick() -> bool:
 	return stage == Stage.RIPE or stage == Stage.OVERSIZE
