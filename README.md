@@ -1,62 +1,75 @@
- 🌱 Gravity Gardener
+# Gravity Gardner
 
-> *"Tend a garden that won't stand still."*
+A cozy 2D planetary farming game built with **Godot 4.7**, where you tend a pumpkin garden on a continuously spinning mini-planet while braving disorienting gravity storms.
 
-**Gravity Gardener** is a cozy, fast-paced 2D farming management game built in **Godot 4** for a 48-hour game jam (Theme: **Out of Control**). You play as a tiny gardener walking around the perimeter of a spinning pocket planet—planting, watering, harvesting, and upgrading while the world keeps turning beneath your feet and your movement axes constantly shift.
+## Overview
 
----
+In **Gravity Gardner**, you walk around the surface of a rotating planet to plant, water, harvest, and sell pumpkins. As the planet spins—and occasionally surges or reverses during storms—you must manage your crops, expand your farmland, and unlock upgrades to reach the target goal of **$200**.
 
- ✨ Core Gameplay & "Out of Control" Mechanics
+## Gameplay & Mechanics
 
-- **Shifting Control Axes:** A fixed, non-rotating camera watches a circular planet. As you walk around the perimeter, your orientation flips—pressing **Right** at the top walks clockwise, pressing **Right** at the bottom walks counter-clockwise, and on the sides **Up/Down** move you along the horizon. Follow the floating **Compass Arrow** above the gardener's head to keep your bearings.
-- **Spinning World & Sun/Shadow Zones:** The planet rotates continuously, carrying your crops, well, and market stall in and out of the warm sunlit half where standard crops grow.
-- **Self-Growing & Overgrowth:** Crops grow automatically across 4 stages (*Seed → Sprout → Ripe → Overgrown*). Leave them too long and they wilt or spread across your path.
-- **Unpredictable Storms:** Periodic storms shake the camera, darken the sky, whip up wind particles, and temporarily surge or reverse the planet's spin.
+### Farming Loop
+1. **Buy Seeds (`B`)**: Stand at the market stall to purchase a pack of **5 seeds** for **1 coin**.
+2. **Plant (`P`)**: Stand in the garden zone to plant seeds (5 seeds per land plot).
+3. **Fetch Water (`F`)**: Pick up the water bucket (`E`) and fill it at the well.
+4. **Water Crops (`O`)**: Water planted crops before they wilt. Even if a plant starts wilting, watering it in time can still save it.
+5. **Harvest (`H`)**: Pick ripe pumpkins before they spoil:
+   - **Ripe Pumpkin**: Sells for **1.0 coin**.
+   - **Oversize / Rotten Pumpkin**: If left too long, pumpkins become oversize and sell for **0.2 coins** before rotting away completely.
+6. **Sell (`V`)**: Bring harvested pumpkins back to the market stall to sell them.
 
----
+### Storms & Planet Physics
+- **Spinning Planet**: The planet rotates continuously with subtle wobble and periodic speed surges.
+- **Gravity Storms**: Every 30–60 seconds, a storm hits after a short warning (`1.5s`). Storms can:
+  - **Rotate your movement controls** (by 90°, 180°, or 270°).
+  - **Reverse the planet's spin direction**.
+  - **Dry out soil** on growing/waving plants, forcing you to re-water them quickly.
 
- 🥕 Crops & Upgrades
+### Progression & Diamond Rewards
+- **Expand Land (`N`)**: Buy additional garden plots at the market stall for **10 coins** each (up to 180° of the planet's surface).
+- **Diamond Milestones**: Every **5 good pumpkins** sold grants **+0.1 Diamonds**, unlocking permanent upgrades:
+  - **0.8 Diamonds — Bigger Bucket**: One water fill covers 2 lands at once.
+  - **1.2 Diamonds — Strong Arms**: Carry up to 10 pumpkins at once (up from 5).
+  - **1.6 Diamonds — Double Planting**: Plant 2 lands (10 plants) with a single `P` press.
 
- Crops
-| Crop | Growth Speed | Value | Special Behavior |
-| :--- | :--- | :--- | :--- |
-| **Radish** | Fast (~10s) | Low | Reliable quick harvest in sunlight |
-| **Pumpkin** | Slow (~18s) | High | Spreads to neighboring spots if left overgrown |
-| **Glow Bloom** | Medium (~14s) | Medium | Grows in the shadow half, but has a short ripe window |
+## Controls
 
- Market Upgrades
-- **Faster Boots:** Increase movement speed around the planet.
-- **Big Watering Can:** Carry more water between trips to the Well.
-- **Heavy Anchor:** Slow down the planet's base rotation speed.
-- **Bigger Planet:** Unlock larger, faster-spinning stages with higher target earnings.
-
----
-
- 🎮 Controls
-
-| Action | Keys |
+| Key / Input | Action |
 | :--- | :--- |
-| **Walk Around Planet** | `W A S D` or `Arrow Keys` (projected onto the planet's tangent) |
-| **Plant / Water / Harvest / Interact** | `Space` / `E` / `Left Click` (context-sensitive) |
-| **Pause / Menu** | `Esc` or top-right **Pause** button |
+| `W` `A` `S` `D` | Walk around the planet |
+| `E` | Pick up / Drop / Store items |
+| `B` | Buy 5 seeds (at market stall) |
+| `V` | Sell pumpkins (at market stall) |
+| `N` | Buy land (at market stall) |
+| `P` | Plant seeds (in garden) |
+| `F` | Fill water bucket (at well) |
+| `O` | Water a land plot (in garden) |
+| `H` | Harvest pumpkins |
+| `C` | Toggle camera (Farmer / Whole Planet) |
+| `Mouse Wheel` | Zoom camera |
 
----
+## Running the Project
 
- 🛠️ Tech Stack & Project Structure
+1. Download and open **Godot Engine 4.7** (Forward Plus renderer).
+2. Click **Import** and select `project.godot` in the repository root.
+3. Press **F5** (or click **Run Project**) to launch from the loading screen / main menu (`res://scenes/ui/loading_screen.tscn`).
 
-- **Engine:** Godot 4.x (GDScript)
-- **Visual Style:** Stylized 2D with a custom spherical globe illusion shader, blended day/night sky backdrop, contact shadows, and particle effects.
+## Project Structure
 
 ```text
-gravity-gardner/
-├── assets/
-│   ├── art/           # Planet, gardener, crops (4 stages), buildings, and UI icons
-│   ├── audio/         # Looping ambient music & gameplay SFX (.mp3)
-│   └── shaders/       # 2D circular globe & day/night lighting shaders
-├── autoload/          # Global Events bus & GameState
-├── scenes/
-│   ├── farming/       # Plant, Well, and Market Stall scenes
-│   ├── main/          # Main gameplay scene, Storm VFX, and AudioManager
-│   ├── ui/            # Loading screen, Main Menu, HUD, Upgrade Menu, End Screen
-│   └── world/         # Spinning Planet & Gardener scenes
-└── scripts/           # Gameplay, UI, VFX, and audio controllers
+├── assets/          # Art, fonts, shaders, music, and SFX
+├── autoload/        # Global singletons (Events, GameState)
+├── data/            # Crop and upgrade data resources
+├── scenes/          # Godot scenes (main, farming, world, UI)
+│   ├── farming/     # Plant, market stall, well, and button scenes
+│   ├── main/        # Main gameplay scene and managers
+│   ├── ui/          # Main menu, HUD, pause menu, end screen, popups
+│   └── world/       # Planet, gardener, and moon scenes
+├── scripts/         # GDScript logic organized by domain
+│   ├── audio/       # Audio manager and footstep SFX
+│   ├── farming/     # Plant lifecycle, watering, market, and interaction
+│   ├── ui/          # HUD, compass, diamond bar, menus, and key guide
+│   ├── vfx/         # Storm visual effects
+│   └── world/       # Planet rotation, camera, gardener movement, storms
+└── project.godot    # Engine configuration and input mappings
+```
